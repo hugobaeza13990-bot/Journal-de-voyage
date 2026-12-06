@@ -346,6 +346,55 @@
             display: block;
         }
 
+        /* ── LIEN VIDEO YOUTUBE (miniature + bouton lecture) ── */
+        .video-link {
+            position: relative;
+            display: block;
+            line-height: 0;
+        }
+        .video-link img {
+            width: 100%;
+            display: block;
+            margin: 0;
+            border: none;
+            box-shadow: none;
+            transition: filter 0.3s;
+        }
+        .video-link:hover img { filter: brightness(0.75); }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(139, 26, 26, 0.9);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+            transition: transform 0.2s;
+        }
+        .play-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-35%, -50%);
+            border-style: solid;
+            border-width: 14px 0 14px 24px;
+            border-color: transparent transparent transparent #f2eecb;
+        }
+        .video-link:hover .play-btn { transform: translate(-50%, -50%) scale(1.1); }
+
+        .la-fin {
+            font-family: 'Special Elite', cursive;
+            font-size: 2rem;
+            letter-spacing: 6px;
+            text-align: center;
+            color: var(--ink);
+            margin-top: 28px;
+        }
+
         /* ── NAVIGATION ── */
         .navigation {
             display: flex;
@@ -666,12 +715,12 @@
         </div>
         <div id="content4" class="hidden-content final-reveal">
             <div class="video-container">
-                <!-- Remplace "videos/final.mp4" par le chemin de ta vidéo dans le projet -->
-                <video controls>
-                    <source src="videos/final.mp4" type="video/mp4">
-                    Votre navigateur ne supporte pas la lecture vidéo.
-                </video>
+                <a class="video-link" href="https://youtu.be/XQGPK0zOMuo" target="_blank" rel="noopener">
+                    <img src="https://img.youtube.com/vi/XQGPK0zOMuo/hqdefault.jpg" alt="Révélation finale">
+                    <span class="play-btn"></span>
+                </a>
             </div>
+            <div class="la-fin">LA FIN</div>
         </div>
         <span class="page-num">16</span>
     </div>
@@ -725,11 +774,6 @@
             document.getElementById('lock' + id).style.display = 'none';
             document.getElementById('content' + id).style.display = 'block';
             document.getElementById('msg' + id).innerText = '';
-            // Auto-play video on page 4 (final)
-            if (id === 4) {
-                const vid = document.querySelector('#content4 video');
-                if (vid) setTimeout(() => vid.play(), 300);
-            }
         } else {
             const msg = document.getElementById('msg' + id);
             msg.innerText = '✗ Mot de passe incorrect.';
